@@ -1,4 +1,5 @@
 import art
+import copy
 
 PHY_MOVES = [
     # Targets One
@@ -54,7 +55,7 @@ STARTING_CLASSES = [
         "phy_dmg": 5,
         "phy_def": 10,
         "magic_dmg": 18,
-        "magic_def": 18,
+        "magic_def": 20,
         "move_set": STARTING_MOVE_SET[0]["moves"],
         "art": art.WIZARD,
         "dead": False,
@@ -63,10 +64,10 @@ STARTING_CLASSES = [
         "class_name": "Magic Knight",
         "hp": 80,
         "max_hp": 80,
-        "phy_dmg": 10,
-        "phy_def": 12,
-        "magic_dmg": 10,
-        "magic_def": 12,
+        "phy_dmg": 12,
+        "phy_def": 15,
+        "magic_dmg": 12,
+        "magic_def": 15,
         "move_set": STARTING_MOVE_SET[1]["moves"],
         "art": art.KNIGHT,
         "dead": False,
@@ -95,8 +96,8 @@ GOBLIN = {
     "name": "Goblin",
     "hp": 50,
     "attack": {"name": "swipe", "dmg": 10, "type": "physical"},
-    "phy_def": 8,
-    "magic_def": 8,
+    "phy_def": 5,
+    "magic_def": 5,
     "art": art.GOBLIN,
 }
 SKELETON = {
@@ -109,7 +110,7 @@ SKELETON = {
 }
 ZOMBIE = {
     "name": "Zombie",
-    "hp": 75,
+    "hp": 60,
     "attack": {"name": "bite", "dmg": 20, "type": "physical"},
     "phy_def": 10,
     "magic_def": 5,
@@ -119,7 +120,7 @@ GHOST = {
     "name": "Ghost",
     "hp": 75,
     "attack": {"name": "haunt", "dmg": 20, "type": "magic"},
-    "phy_def": 30,
+    "phy_def": 25,
     "magic_def": 10,
     "art": art.GHOST,
 }
@@ -128,7 +129,7 @@ WITCH = {
     "hp": 70,
     "attack": {"name": "curse", "dmg": 25, "type": "magic"},
     "phy_def": 10,
-    "magic_def": 30,
+    "magic_def": 25,
     "art": art.WITCH,
 }
 # Bosses

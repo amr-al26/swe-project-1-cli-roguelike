@@ -2,6 +2,7 @@ import os
 from data import *
 from calculations import attack, enemy_attack, healing
 from itertools import zip_longest
+import copy
 
 menu_stages = {"start_menu": True, "new_game": False, "records": False}
 game_stages = {"start_message": False, "tutorial": False}
@@ -59,7 +60,7 @@ def menu():
                     round_stages["round"] = True
                     running = False
                     os.system("clear")
-                    return dict(STARTING_CLASSES[int(choice) - 1])
+                    return copy.deepcopy(STARTING_CLASSES[int(choice) - 1])
 
         if menu_stages["records"]:
             if len(runs) > 0:
@@ -581,7 +582,7 @@ def new_game():
         try:
             if choice != "q":
                 print_stats(STARTING_CLASSES[int(choice) - 1])
-                confirm = input("\nPress Enter to continue (q to return)")
+                confirm = input("\nPress Enter to continue (q to return): ").strip()
                 if confirm == "q":
                     return "", choice
                 else:
