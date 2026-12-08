@@ -3,6 +3,7 @@ from data import PHY_MOVES, MAGIC_MOVES
 
 
 K = 50
+POWER = 1.2
 
 
 def attack(attacker, target, attack):
@@ -12,7 +13,7 @@ def attack(attacker, target, attack):
     if attack in MAGIC_MOVES:
         atk, df = attacker["magic_dmg"], target["magic_def"]
 
-    dmg = int(attack["dmg"] * (1 + atk / K) * (K / (K + df)))
+    dmg = int(attack["dmg"] * (1 + atk / K) * (K / (K + df)) * POWER)
 
     if target["hp"] - dmg < 0:
         target["hp"] = 0
